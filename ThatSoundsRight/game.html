@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>That Sounds Right</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: dark;
+    --bg:#0D1B16;
+    --bg2:#1E3A2E;
+    --surface:#1A2B23;
+    --surface2:#22382D;
+    --ink:#F6F1E4;
+    --ink2:#BCC9BC;
+    --ink3:#84957F;
+    --line:#2E4A3B;
+    --accent:#FF5A2E;
+    --accent-ink:#FFFFFF;
+    --teal:#2DD4BF;
+    --teal-bg:#0F2E2A;
+    --red:#FF6B6B;
+    --red-bg:#3A1E1A;
+    --yellow:#FFC93C;
+    --yellow-bg:#332A0A;
+    --shadow: 0 16px 40px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.3);
+    --radius:28px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0A140F;
+      --bg2:#183026;
+      --surface:#16241D;
+      --surface2:#1E3026;
+      --ink:#FFF8EC;
+      --ink2:#C4CDBE;
+      --ink3:#7E8F7C;
+      --line:#29402F;
+      --accent:#FF5A2E;
+      --teal:#2DD4BF;
+      --teal-bg:#0F2E2A;
+      --red:#FF6B6B;
+      --red-bg:#3A1E1A;
+      --yellow:#FFC93C;
+      --yellow-bg:#332A0A;
+      --shadow: 0 16px 40px rgba(0,0,0,.5);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"DM Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height:100dvh;
+    background-image: radial-gradient(600px 300px at 15% -5%, var(--bg2) 0%, transparent 60%);
+  }
+  button{font:inherit}
+  .wrap{max-width:540px;margin:0 auto;padding:18px 18px 32px}
+  /* TOP BAR */
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:6px 0 14px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand-mark{width:38px;height:38px;border-radius:11px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:19px;letter-spacing:-.02em;line-height:1}
+  .brand-text{line-height:.95}
+  .brand-text b{font-family:"Bricolage Grotesque",sans-serif;font-size:17px;letter-spacing:-.02em;display:block}
+  .brand-text span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);font-weight:700}
+
+  /* START SCREEN */
+  .hero{padding:8px 0 0}
+  .hero h1{font-family:"Bricolage Grotesque",sans-serif;font-size:52px;line-height:.92;letter-spacing:-.04em;margin:10px 0 14px;font-weight:800}
+  .hero h1 i{font-family:"Newsreader",serif;font-weight:600;letter-spacing:-.02em}
+  .hero h1 .hl{background:var(--yellow);color:#171412;padding:0 10px 2px;border-radius:999px;display:inline-block;transform:rotate(-1deg)}
+  .hero p{font-size:17px;line-height:1.55;color:var(--ink2);margin:0}
+  .hero p strong{color:var(--ink)}
+  .how{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:20px 0}
+  .how-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 12px}
+  .how-card em{font-style:normal;font-size:22px;display:block;margin-bottom:6px}
+  .how-card b{font-size:13px;line-height:1.2;display:block}
+  .how-card span{font-size:12px;line-height:1.4;color:var(--ink2);display:block;margin-top:4px}
+  .cta{width:100%;border:0;border-radius:999px;background:var(--ink);color:var(--bg);padding:18px 20px;font-weight:800;font-size:17px;letter-spacing:-.01em;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+  .cta span:last-child{width:32px;height:32px;border-radius:50%;background:var(--accent);color:white;display:grid;place-items:center;font-size:18px}
+  .cta:active{transform:scale(.99)}
+  .meta-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .chip{font-size:12px;font-weight:700;letter-spacing:.02em;padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink2)}
+  .chip b{color:var(--ink)}
+
+  /* GAME */
+  .game-head{display:flex;align-items:center;justify-content:space-between;margin:4px 0 12px}
+  .lives{display:flex;gap:5px;align-items:center}
+  .heart{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);font-size:15px;line-height:1;color:#FF6B6B}
+  .heart.lost{opacity:.32;filter:grayscale(1)}
+  .streak{display:flex;align-items:center;gap:8px;background:var(--yellow-bg);border:1px solid rgba(255,201,60,.45);border-radius:999px;padding:7px 10px 7px 8px}
+  .streak-flame{width:22px;height:22px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-size:13px}
+  .streak b{font-family:"Bricolage Grotesque",sans-serif;font-size:14px}
+  .streak span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .round-label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+
+  .fact-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 20px 20px;position:relative;overflow:hidden}
+  .fact-card::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:linear-gradient(90deg,var(--accent),var(--yellow),var(--teal))}
+  .fact-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+  .cat{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;padding:7px 9px;border-radius:999px;background:var(--surface2);border:1px solid var(--line)}
+  .qnum{font-family:"Newsreader",serif;font-style:italic;font-size:14px;color:var(--ink3)}
+  .fact-text{font-family:"Newsreader",serif;font-size:29px;line-height:1.15;letter-spacing:-.015em;font-weight:600;margin:0;min-height:132px}
+  @media (min-width:480px){ .fact-text{font-size:32px} }
+  .fact-hint{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);display:flex;gap:10px;align-items:flex-start}
+  .fact-hint p{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink2)}
+  .fact-hint p b{color:var(--ink)}
+
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .choice{border-radius:22px;padding:16px 14px 14px;text-align:left;border:1.5px solid transparent;cursor:pointer;transition:.15s;position:relative}
+  .choice:active{transform:scale(.98)}
+  .choice-true{background:#0B7A6B;color:white}
+  .choice-fake{background:var(--ink);color:var(--bg)}
+  .choice small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;opacity:.85;display:flex;align-items:center;gap:6px}
+  .choice strong{font-family:"Bricolage Grotesque",sans-serif;font-size:20px;line-height:1;display:block;margin-top:8px;letter-spacing:-.02em}
+  .choice p{margin:6px 0 0;font-size:12.5px;line-height:1.4;opacity:.85}
+  .choice-icon{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:15px;margin-bottom:10px}
+
+  /* FEEDBACK */
+  .feedback{margin-top:14px;border-radius:24px;padding:18px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);display:none}
+  .feedback.show{display:block;animation:pop .28s cubic-bezier(.2,.9,.3,1.2)}
+  @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+  .feedback-head{display:flex;gap:12px;align-items:flex-start}
+  .feedback-badge{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;flex-shrink:0}
+  .feedback-badge.correct{background:var(--teal-bg);border:1px solid #A7E8DD}
+  .feedback-badge.wrong{background:var(--red-bg);border:1px solid #FFC4B8}
+  .feedback h3{margin:2px 0 4px;font-family:"Bricolage Grotesque",sans-serif;font-size:20px;line-height:1;letter-spacing:-.02em}
+  .feedback h3 span{font-family:"Newsreader",serif;font-style:italic;font-weight:600}
+  .verdict{font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:800}
+  .verdict.real{color:var(--teal)} .verdict.fake{color:var(--accent)}
+  .explain{font-size:15px;line-height:1.6;color:var(--ink2);margin:12px 0 0}
+  .explain strong{color:var(--ink)}
+  .next-btn{margin-top:16px;width:100%;border:0;border-radius:999px;background:var(--accent);color:white;padding:15px 16px;font-weight:800;font-size:16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+  .points{font-family:"Bricolage Grotesque",sans-serif;background:white;color:#171412;padding:4px 8px;border-radius:999px;font-size:13px}
+
+  /* GAME OVER */
+  .over-card{background:#060D0A;color:#F6F1E4;border:1px solid var(--line);border-radius:28px;padding:24px 20px;overflow:hidden;position:relative}
+  .over-card h2{font-family:"Bricolage Grotesque",sans-serif;font-size:36px;line-height:.95;letter-spacing:-.03em;margin:8px 0 10px}
+  .over-card h2 i{font-family:"Newsreader",serif}
+  .over-card p{color:#CFC6B8;line-height:1.6;margin:0;font-size:15px}
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:18px 0}
+  .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px}
+  .stat span{font-size:10px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;opacity:.7;display:block}
+  .stat strong{font-family:"Bricolage Grotesque",sans-serif;font-size:22px;display:block;margin-top:4px}
+  .again{width:100%;background:var(--bg);color:var(--ink);border:0;border-radius:999px;padding:16px;font-weight:800;font-size:16px;cursor:pointer}
+
+  /* DIFFICULTY PICKER */
+  .diff-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 0 10px}
+  .diff-head b{font-family:"Bricolage Grotesque",sans-serif;font-size:16px;letter-spacing:-.01em}
+  .diff-head span{font-size:12px;color:var(--ink2);font-weight:600;text-align:right}
+  .diff-list{display:grid;gap:10px;margin:0 0 18px}
+  .diff-opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:13px 14px;cursor:pointer;color:var(--ink);transition:border-color .15s}
+  .diff-opt:active{transform:scale(.99)}
+  .diff-emoji{width:40px;height:40px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);display:grid;place-items:center;font-size:20px;flex-shrink:0}
+  .diff-main{flex:1;min-width:0}
+  .diff-main b{font-family:"Bricolage Grotesque",sans-serif;font-size:16px;display:flex;align-items:center;gap:8px;letter-spacing:-.01em}
+  .diff-tag{font-family:"DM Sans",sans-serif;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;background:var(--yellow);color:#171412;padding:3px 7px;border-radius:999px}
+  .diff-tag.hot{background:var(--accent);color:#fff}
+  .diff-main span{font-size:12.5px;color:var(--ink2);line-height:1.4;display:block;margin-top:2px}
+  .diff-meta{text-align:right;line-height:1.3;flex-shrink:0}
+  .diff-meta b{font-size:13px;display:block}
+  .diff-meta span{font-size:11px;color:var(--ink2);font-weight:700}
+  .diff-radio{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex-shrink:0;display:grid;place-items:center}
+  .diff-radio::after{content:"";width:10px;height:10px;border-radius:50%;background:transparent}
+  .diff-opt.selected{border-color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  .diff-opt.selected .diff-radio{border-color:var(--ink)}
+  .diff-opt.selected .diff-radio::after{background:var(--accent)}
+  .diff-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 9px;color:var(--ink2)}
+
+  /* LOGO / TITLE SCREEN */
+  .logo-wrap{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 0 4px}
+  .logo-badge{width:92px;height:92px;border-radius:26px;background:var(--ink);color:var(--bg);display:grid;place-items:center;box-shadow:var(--shadow);position:relative;transform:rotate(-3deg)}
+  .logo-badge span{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:44px;line-height:1;letter-spacing:-.06em}
+  .logo-badge::after{content:"";position:absolute;right:-10px;top:-10px;width:28px;height:28px;border-radius:50%;background:var(--accent);border:4px solid var(--bg)}
+  .logo-name{font-family:"Bricolage Grotesque",sans-serif;font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;margin-top:16px;color:var(--ink2)}
+  .best-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:18px 0 0}
+  .best-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 10px;text-align:center}
+  .best-box span{font-size:10px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--ink2);display:block}
+  .best-box strong{font-family:"Bricolage Grotesque",sans-serif;font-size:20px;display:block;margin-top:3px}
+  /* TRACKER BAR */
+  .tracker{display:flex;gap:8px;margin:0 0 12px}
+  .track-item{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:9px 10px;display:flex;align-items:center;justify-content:space-between}
+  .track-item label{font-size:10px;letter-spacing:.09em;text-transform:uppercase;font-weight:800;color:var(--ink2);line-height:1.1}
+  .track-item b{font-family:"Bricolage Grotesque",sans-serif;font-size:17px}
+  /* PROOF / SOURCE */
+  .proof{margin-top:14px;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:13px 14px}
+  .proof-head{display:flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--ink2)}
+  .proof-head i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:11px}
+  .proof-source{font-size:14.5px;line-height:1.5;margin:8px 0 0;color:var(--ink)}
+  .proof-source b{font-weight:800}
+  .learn-link{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:800;font-size:13.5px;padding:10px 13px;border-radius:999px}
+  .learn-link:active{opacity:.9}
+  .learn-link span:last-child{opacity:.7;font-weight:400}
+  .footer-note{text-align:center;font-size:12px;color:var(--ink3);line-height:1.5;padding:18px 10px 0}
+  .hidden{display:none !important}
+  /* progress */
+  .progress{height:6px;background:var(--line);border-radius:999px;overflow:hidden;margin:10px 0 14px}
+  .progress i{display:block;height:100%;background:var(--ink);border-radius:999px;transition:width .4s ease}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- TOP -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">?!</div>
+      <div class="brand-text"><b>That Sounds Right</b><span>The bluff game</span></div>
+    </div>
+  </header>
+
+  <!-- START / TITLE SCREEN -->
+  <section id="startScreen">
+    <div class="logo-wrap">
+      <div class="logo-badge" aria-hidden="true"><span>?!</span></div>
+      <div class="logo-name">That Sounds Right</div>
+    </div>
+    <div class="hero" style="text-align:center">
+      <h1 style="font-size:46px">Wait…<br><i>that sounds</i> <span class="hl">right?</span></h1>
+      <p>Every fact here <strong>sounds 100% true.</strong> About half of them are completely made up. Your job is to spot the fakes before you lose all <span id="heroLives">3</span> lives. After each guess you’ll get the proof — and a link to dig deeper.</p>
+    </div>
+
+    <div class="best-strip" aria-label="Your best scores">
+      <div class="best-box"><span>Best score</span><strong id="titleBestScore">0</strong></div>
+      <div class="best-box"><span>Best streak</span><strong id="titleBestStreak">0</strong></div>
+      <div class="best-box"><span>Best correct</span><strong id="titleBestCorrect">0</strong></div>
+    </div>
+
+    <div class="how">
+      <div class="how-card"><em>👀</em><b>Read it</b><span>One very convincing “fact” at a time.</span></div>
+      <div class="how-card"><em>🤔</em><b>Trust your gut</b><span>Is it real — or just sounds right?</span></div>
+      <div class="how-card"><em>🔥</em><b>Build a streak</b><span>Streaks earn bonus points. <span id="howLives">3</span> wrong = game over.</span></div>
+    </div>
+
+    <div class="diff-head"><b>Pick your difficulty</b><span>Separate bests for each one</span></div>
+    <div class="diff-list" role="radiogroup" aria-label="Difficulty">
+      <button class="diff-opt" data-diff="easy" role="radio" aria-checked="false">
+        <span class="diff-emoji">🌱</span>
+        <span class="diff-main"><b>Chill</b><span>Gentler facts to warm up — the sneakiest ones sit this out.</span></span>
+        <span class="diff-meta"><b>5 lives</b><span>100 pts each</span></span>
+        <span class="diff-radio" aria-hidden="true"></span>
+      </button>
+      <button class="diff-opt selected" data-diff="classic" role="radio" aria-checked="true">
+        <span class="diff-emoji">🎯</span>
+        <span class="diff-main"><b>Classic <span class="diff-tag">Original</span></b><span>All 48 facts, exactly as the game was built.</span></span>
+        <span class="diff-meta"><b>3 lives</b><span>100 pts each</span></span>
+        <span class="diff-radio" aria-hidden="true"></span>
+      </button>
+      <button class="diff-opt" data-diff="hard" role="radio" aria-checked="false">
+        <span class="diff-emoji">🔥</span>
+        <span class="diff-main"><b>Sneaky <span class="diff-tag hot">Hard</span></b><span>Only the trickiest facts — famous myths and unbelievable truths.</span></span>
+        <span class="diff-meta"><b>2 lives</b><span>150 pts each</span></span>
+        <span class="diff-radio" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <button class="cta" id="startBtn"><span id="startBtnLabel">Start Guessing — Classic</span><span>→</span></button>
+
+    <div class="meta-row">
+      <span class="chip">⏱️ <b>~2 min</b> per run</span>
+      <span class="chip">📱 Made for phone</span>
+      <span class="chip">🧠 No sign-up</span>
+    </div>
+
+    <p class="footer-note">Tip: The most “obvious” ones are often the trap. If it sounds too perfect, it probably is.</p>
+  </section>
+
+  <!-- GAME -->
+  <section id="gameScreen" class="hidden">
+    <div class="tracker" aria-label="Score tracker">
+      <div class="track-item"><label>Got<br>right</label><b><span id="trackCorrect">0</span><span style="opacity:.45;font-size:13px"> / </span><span id="trackTotal" style="font-size:13px;opacity:.6">0</span></b></div>
+      <div class="track-item"><label>Score</label><b id="trackScore">0</b></div>
+      <div class="track-item"><label>Best score</label><b id="trackBestScore">0</b></div>
+      <div class="track-item"><label>Best streak</label><b id="trackBestStreak">0</b></div>
+    </div>
+    <div class="game-head">
+      <div>
+        <div class="round-label" id="roundLabel">Round 1</div>
+        <div class="progress" style="width:132px;margin:6px 0 0"><i id="progressBar" style="width:10%"></i></div>
+        <div style="margin-top:7px"><span class="diff-badge" id="diffBadge">🎯 Classic · 3 lives</span></div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div class="streak"><div class="streak-flame">🔥</div><div style="line-height:1"><b id="streakVal">0</b> <span>streak</span></div></div>
+        <div class="lives" id="livesEl">
+          <div class="heart" data-i="0">♥</div><div class="heart" data-i="1">♥</div><div class="heart" data-i="2">♥</div>
+        </div>
+      </div>
+    </div>
+
+    <article class="fact-card" id="factCard">
+      <div class="fact-top">
+        <span class="cat" id="catEl">Animals</span>
+        <span class="qnum" id="qNumEl">Fact #1 — is it real?</span>
+      </div>
+      <p class="fact-text" id="factText">Loading…</p>
+      <div class="fact-hint">
+        <span style="font-size:18px;line-height:1">💡</span>
+        <p><b>How to play:</b> Tap <b>Sounds Right</b> if you think it’s a real fact, or <b>Sounds Fake</b> if you think we made it up.</p>
+      </div>
+    </article>
+
+    <div class="choices" id="choicesEl">
+      <button class="choice choice-true" id="btnTrue">
+        <div class="choice-icon">✓</div>
+        <small>Tap if true</small>
+        <strong>Sounds Right</strong>
+        <p>Yeah, that’s a real fact.</p>
+      </button>
+      <button class="choice choice-fake" id="btnFake">
+        <div class="choice-icon">✕</div>
+        <small>Tap if made up</small>
+        <strong>Sounds Fake</strong>
+        <p>Nah, you invented that.</p>
+      </button>
+    </div>
+
+    <div class="feedback" id="feedbackEl">
+      <div class="feedback-head">
+        <div class="feedback-badge" id="fbBadge">✓</div>
+        <div style="flex:1">
+          <div class="verdict" id="fbVerdict">IT WAS REAL</div>
+          <h3 id="fbTitle">You got it! <span>+100</span></h3>
+        </div>
+        <div class="points" id="fbPoints">+100 pts</div>
+      </div>
+      <p class="explain" id="fbExplain"></p>
+      <div class="proof" id="proofBox">
+        <div class="proof-head"><i>✓</i><span id="proofLabel">Proof — source</span></div>
+        <p class="proof-source" id="proofSource"></p>
+        <a class="learn-link" id="learnLink" href="#" target="_blank" rel="noopener noreferrer"><span id="learnLabel">Learn more about this fact</span><span>↗</span></a>
+      </div>
+      <button class="next-btn" id="nextBtn"><span id="nextLabel">Next fact</span><span>→</span></button>
+    </div>
+  </section>
+
+  <!-- GAME OVER -->
+  <section id="overScreen" class="hidden">
+    <div class="over-card">
+      <span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;opacity:.7">Game over • Out of lives • <span id="overDiff">Classic</span></span>
+      <h2 id="overTitle">Pretty sharp.<br><i>You almost had it.</i></h2>
+      <p id="overSub">You spotted the fakes longer than most people do. The banana one gets everyone.</p>
+      <div class="stats">
+        <div class="stat"><span>You got right</span><strong id="finalCorrect">0</strong></div>
+        <div class="stat"><span>Final score</span><strong id="finalScore">0</strong></div>
+        <div class="stat"><span>Accuracy</span><strong id="finalAcc">0%</strong></div>
+      </div>
+      <div class="stats" style="margin-top:0">
+        <div class="stat"><span>Best score ★</span><strong id="finalBestScore">0</strong></div>
+        <div class="stat"><span>Best streak ★</span><strong id="finalStreak">0</strong></div>
+        <div class="stat"><span>Best correct ★</span><strong id="finalBestCorrect">0</strong></div>
+      </div>
+      <button class="again" id="againBtn">Play again — new facts →</button>
+      <button id="homeBtn" style="width:100%;background:transparent;color:inherit;border:0;padding:12px;font-weight:700;opacity:.8;cursor:pointer">Back to start</button>
+    </div>
+    <p class="footer-note">Want a different challenge? Head back to the start screen and switch difficulty — Chill gives you more lives, Sneaky serves only the trickiest facts.</p>
+  </section>
+</div>
+
+<script>
+const FACTS = [
+  // --- REAL ---
+  {t:"Octopuses have three hearts — and two of them stop beating when they swim.", real:true, cat:"Animals", why:"<strong>It's real.</strong> Two hearts pump blood to the gills, one pumps it around the body. That third heart stops when they swim, which is why octopuses prefer crawling — swimming exhausts them.", src:"Smithsonian Ocean Portal — Octopus facts", url:"https://ocean.si.edu/ocean-life/invertebrates/octopus"},
+  {t:"Honey never spoils. Archaeologists have tasted 3,000-year-old honey from Egyptian tombs and found it perfectly edible.", real:true, cat:"Food", why:"<strong>It's real.</strong> Honey's low water content, acidity, and natural hydrogen peroxide make it inhospitable to bacteria. Sealed pots in ancient tombs were still good.", src:"Smithsonian Magazine — Why honey never spoils", url:"https://www.smithsonianmag.com/science-nature/the-science-behind-honeys-eternal-shelf-life-1218690/"},
+  {t:"Bananas are berries, but strawberries — despite the name — are not.", real:true, cat:"Food", why:"<strong>It's real.</strong> Botanically, a berry comes from a single flower with one ovary. Bananas qualify. Strawberries come from a flower with many ovaries, so they don't.", src:"Encyclopaedia Britannica — Berry (botany)", url:"https://www.britannica.com/science/berry-plant-reproductive-body"},
+  {t:"Wombats poop cubes. They stack them to mark territory so they don't roll away.", real:true, cat:"Animals", why:"<strong>It's real.</strong> Wombat intestines have varying elasticity that shapes droppings into cubes — about 100 a night. The flat sides keep the stacks in place.", src:"Smithsonian Magazine — How wombats make cube poop", url:"https://www.smithsonianmag.com/smart-news/researchers-unlock-mystery-wombats-cube-shaped-poop-180970775/"},
+  {t:"The Eiffel Tower is about 15 cm taller in summer than in winter.", real:true, cat:"Geography", why:"<strong>It's real.</strong> The iron expands when heated. In summer sun the metal grows and the tower leans slightly away from the sun, too.", src:"Tour Eiffel official site — The tower grows in summer", url:"https://www.toureiffel.paris/en/news/history-culture/when-eiffel-tower-grows-taller"},
+  {t:"Sharks existed before trees. By about 50 million years.", real:true, cat:"Science", why:"<strong>It's real.</strong> Sharks appeared around 450 million years ago. The first trees showed up around 385 million years ago. Sharks also predate Saturn's rings.", src:"Natural History Museum, London — Sharks are older than trees", url:"https://www.nhm.ac.uk/discover/sharks-are-older-than-trees.html"},
+  {t:"A day on Venus is longer than a year on Venus.", real:true, cat:"Space", why:"<strong>It's real.</strong> Venus spins so slowly that one full rotation takes 243 Earth days. It orbits the Sun in just 225 days — so its day outlasts its year.", src:"NASA Science — Venus rotation and orbit", url:"https://science.nasa.gov/venus/venus-facts/"},
+  {t:"Scotland's national animal is the unicorn.", real:true, cat:"History", why:"<strong>It's real.</strong> The unicorn has been a Scottish symbol since the 12th century — chosen because it was seen as proud, pure, and untamable. It's on the passport coat of arms.", src:"National Records of Scotland — The unicorn, Scotland's national animal", url:"https://www.nrscotland.gov.uk/latest-news/the-unicorn-scotlands-national-animal/"},
+  {t:"Oxford University is older than the Aztec Empire.", real:true, cat:"History", why:"<strong>It's real.</strong> Teaching started at Oxford in 1096. The Aztec capital Tenochtitlan wasn't founded until 1325 — over 200 years later.", src:"University of Oxford — History of the University (founded before the Aztecs)", url:"https://www.ox.ac.uk/about/organisation/history"},
+  {t:"Nintendo was founded in 1889 — it originally made playing cards.", real:true, cat:"History", why:"<strong>It's real.</strong> Nintendo started in Kyoto making handmade hanafuda cards. It tried taxis and hotels before video games in the 1970s.", src:"Nintendo official history — Founded 1889 as a playing-card company", url:"https://www.nintendo.com/en-gb/Hardware/Nintendo-History/Nintendo-History-625945.html"},
+  {t:"Sea otters hold hands while they sleep so they don't drift apart.", real:true, cat:"Animals", why:"<strong>It's real.</strong> Otters also wrap themselves in kelp to anchor. Mothers carry pups on their chests — holding on is survival.", src:"National Geographic — Sea otters holding hands / kelp anchoring", url:"https://www.nationalgeographic.com/animals/mammals/facts/sea-otter"},
+  {t:"Your nose can detect over one trillion different smells.", real:true, cat:"Human Body", why:"<strong>It's real.</strong> A 2014 study in <em>Science</em> overturned the old 10,000-smell myth. We have about 400 scent receptors that combine into a huge range.", src:"Science (2014) via Rockefeller University — Humans can smell over a trillion scents", url:"https://www.rockefeller.edu/news/7947-humans-can-distinguish-at-least-one-trillion-smells/"},
+  {t:"Hot water can freeze faster than cold water.", real:true, cat:"Science", why:"<strong>It's real — it's called the Mpemba effect.</strong> Under certain conditions hot water does freeze first. Scientists still debate exactly why, but it's been observed since Aristotle.", src:"Encyclopaedia Britannica — Mpemba effect", url:"https://www.britannica.com/science/Mpemba-effect"},
+  {t:"Cows have best friends and get stressed when they're separated.", real:true, cat:"Animals", why:"<strong>It's real.</strong> Researchers measured heart rates and found cows are calmer with their preferred partner nearby. Dairy farms now try to keep bonded pairs together.", src:"University of Northampton research — Cows have 'best friends'", url:"https://www.northampton.ac.uk/news/cows-have-best-friends-research-reveals/"},
+  {t:"The first computer bug was a real moth found inside a computer in 1947.", real:true, cat:"Science", why:"<strong>It's real.</strong> Operators at Harvard found a moth trapped in a relay of the Mark II. They taped it into the logbook — you can still see it at the Smithsonian.", src:"Smithsonian National Museum of American History — The original 'bug' logbook", url:"https://americanhistory.si.edu/collections/object/nmah_334663"},
+  {t:"Mantis shrimp punch with the force of a bullet — fast enough to boil the water around their fists.", real:true, cat:"Animals", why:"<strong>It's real.</strong> Their club accelerates faster than a .22 caliber bullet. The strike creates cavitation bubbles that collapse with a flash and a second shockwave.", src:"National Geographic — Mantis shrimp punch", url:"https://www.nationalgeographic.com/animals/invertebrates/facts/mantis-shrimp"},
+  {t:"There's a species of jellyfish that is biologically immortal.", real:true, cat:"Animals", why:"<strong>It's real.</strong> <em>Turritopsis dohrnii</em> can revert its cells back to a younger stage when injured or old — essentially restarting its life cycle.", src:"National Geographic — The immortal jellyfish Turritopsis dohrnii", url:"https://www.nationalgeographic.com/animals/invertebrates/facts/immortal-jellyfish"},
+  {t:"Humans and bananas share about 60% of the same DNA.", real:true, cat:"Science", why:"<strong>It's real.</strong> Many basic cellular genes are conserved across life. It doesn't mean we're 60% banana — it means those housekeeping genes do similar jobs in both.", src:"National Human Genome Research Institute — DNA shared across species", url:"https://www.genome.gov/25520224/online-education"},
+  {t:"An astronaut's footprint on the Moon will likely stay there for millions of years.", real:true, cat:"Space", why:"<strong>It's real.</strong> The Moon has almost no atmosphere, wind, or water to erode it. Only micrometeorites slowly wear prints away over immense timescales.", src:"NASA — Moon surface & Apollo footprints lasting", url:"https://science.nasa.gov/moon/"},
+  {t:"The inventor of the Pringles can is buried in one.", real:true, cat:"History", why:"<strong>It's real.</strong> Fredric Baur designed the can in 1966 and was so proud of it that part of his ashes were buried in a Pringles can in 2008.", src:"Encyclopaedia Britannica / Smithsonian — Fredric Baur & the Pringles can", url:"https://www.smithsonianmag.com/smart-news/pringles-can-designer-buried-in-one-of-the-iconic-containers-256598/"},
+  {t:"Your body produces about 25 million new cells every second.", real:true, cat:"Human Body", why:"<strong>It's real — roughly.</strong> Estimates vary, but cell division across skin, blood, and gut adds up to tens of millions per second. You replace much of yourself constantly.", src:"National Human Genome Research Institute — Cell turnover in the body", url:"https://www.genome.gov/"},
+  {t:"A bolt of lightning is five times hotter than the surface of the Sun.", real:true, cat:"Science", why:"<strong>It's real.</strong> Lightning can heat air to ~30,000 Kelvin. The Sun's surface is about 5,500 Kelvin. The Sun's core is far hotter, but its surface loses this one.", src:"NOAA — How hot is lightning? (hotter than the Sun's surface)", url:"https://www.weather.gov/safety/lightning-temperature"},
+  {t:"Avocados are poisonous to most animals — humans are one of the few species that can eat them safely.", real:true, cat:"Food", why:"<strong>It's real.</strong> Avocados contain persin, toxic to birds, horses, and many pets. Humans have the enzymes to handle it, so guacamole is safe for us.", src:"ASPCA — Avocado / persin toxicity to animals", url:"https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/avocado"},
+  {t:"The dot over the letter 'i' has a name — it's called a tittle.", real:true, cat:"Language", why:"<strong>It's real.</strong> From Latin <em>titulus</em>. Once you know it, you can't unsee it — the phrase 'to a T' and 'jot and tittle' come from the same root.", src:"Merriam-Webster Dictionary — Definition of 'tittle'", url:"https://www.merriam-webster.com/dictionary/tittle"},
+
+  // --- FAKE (but convincing) ---
+  {t:"Albert Einstein failed maths at school and had to retake it twice.", real:false, cat:"History", why:"<strong>It's fake — a famous myth.</strong> Einstein excelled at maths and had mastered calculus by 15. The rumour came from a grading scale flip in Switzerland that made his 6 (top mark) look like a fail.", src:"Snopes / Einstein Archives — Einstein did NOT fail maths", url:"https://www.snopes.com/fact-check/einstein-failed-math/"},
+  {t:"Goldfish only have a 3-second memory, so every lap of the bowl is a new adventure.", real:false, cat:"Animals", why:"<strong>It's fake.</strong> Goldfish remember for months. They can learn feeding routines, recognise people, and be trained to swim through hoops for food.", src:"Encyclopaedia Britannica — Goldfish memory lasts months", url:"https://www.britannica.com/science/goldfish-memory"},
+  {t:"Humans only use 10% of their brains — the rest is untapped potential.", real:false, cat:"Human Body", why:"<strong>It's fake.</strong> Brain scans show virtually all parts are active over a day, even in sleep. There's no silent 90% waiting to be unlocked.", src:"Scientific American — You use all of your brain, not 10%", url:"https://www.scientificamerican.com/article/do-we-really-use-only-10/"},
+  {t:"The Great Wall of China is the only human-made object visible from space with the naked eye.", real:false, cat:"Geography", why:"<strong>It's fake.</strong> Astronauts confirm you can't pick it out unaided from orbit — it's too narrow and blends with the landscape. Cities and airports are easier to spot at night.", src:"Encyclopaedia Britannica — Great Wall is NOT visible from space unaided", url:"https://www.britannica.com/question/Is-the-Great-Wall-of-China-visible-from-space"},
+  {t:"Bulls charge because they hate the colour red.", real:false, cat:"Animals", why:"<strong>It's fake.</strong> Bulls are red-green colourblind. They charge at the movement of the cape, not its colour. The cape is red traditionally to mask blood.", src:"Encyclopaedia Britannica — Bulls are colour-blind to red", url:"https://www.britannica.com/story/do-bulls-really-hate-the-color-red"},
+  {t:"Lightning never strikes the same place twice.", real:false, cat:"Science", why:"<strong>It's fake.</strong> Tall, pointed, conductive places get hit repeatedly. The Empire State Building is struck about 25 times a year.", src:"National Weather Service / NOAA — Lightning DOES strike the same place twice", url:"https://www.weather.gov/safety/lightning-myths"},
+  {t:"We lose most of our body heat through our heads, which is why hats matter most.", real:false, cat:"Human Body", why:"<strong>It's fake.</strong> You lose heat in proportion to exposed surface area — about 7-10% through the head, like any similar patch of skin. The myth came from a flawed 1950s military test.", src:"Encyclopaedia Britannica — Body-heat-through-the-head myth", url:"https://www.britannica.com/story/do-we-really-lose-most-of-our-body-heat-through-our-heads"},
+  {t:"Napoleon was unusually short — only about 5 foot 2 — and compensated by conquering Europe.", real:false, cat:"History", why:"<strong>It's fake.</strong> He was about 5'6\"–5'7\", average for his time. The confusion came from French inches being longer than English inches, plus British propaganda cartoons.", src:"Encyclopaedia Britannica — Napoleon's height myth explained", url:"https://www.britannica.com/story/was-napoleon-really-short"},
+  {t:"Vikings wore horned helmets into battle to look more terrifying.", real:false, cat:"History", why:"<strong>It's fake.</strong> No horned helmet has ever been found from the Viking age. The image was invented by costume designers for an 1876 opera production of Wagner.", src:"National Museum of Denmark — Vikings did NOT wear horned helmets", url:"https://en.natmus.dk/historical-knowledge/denmark/prehistoric-period-until-1050-ad/the-viking-age/the-danes-and-power/who-were-the-vikings/did-vikings-wear-horned-helmets/"},
+  {t:"Thomas Edison invented the light bulb from scratch in his workshop.", real:false, cat:"History", why:"<strong>It's fake — or at least oversold.</strong> At least 20 inventors had working bulbs before Edison. His real achievement was a longer-lasting bulb plus the whole power system to sell it.", src:"Smithsonian Magazine — Edison didn't invent the light bulb alone", url:"https://www.smithsonianmag.com/innovation/edison-did-not-invent-the-light-bulb-1854425387/"},
+  {t:"The tongue is the strongest muscle in the human body, pound for pound.", real:false, cat:"Human Body", why:"<strong>It's fake.</strong> The tongue is made of 8 muscles and isn't the strongest by any measure. The jaw (masseter) wins for force, the gluteus maximus for sheer power.", src:"Encyclopaedia Britannica — Strongest muscles in the body", url:"https://www.britannica.com/story/what-is-the-strongest-muscle-in-the-human-body"},
+  {t:"Penguins mate for life and 'propose' by presenting a perfect pebble to their partner.", real:false, cat:"Animals", why:"<strong>It's fake — well, half fake.</strong> Some penguins do give pebbles for nests, but most species pick a new mate each season. Only about 15% stay with the same partner.", src:"Australian Antarctic Program — Penguins & pebble gifts (not lifelong proposals)", url:"https://www.antarctica.gov.au/about-antarctica/animals/penguins/"},
+  {t:"Shaving hair makes it grow back thicker, darker, and faster.", real:false, cat:"Human Body", why:"<strong>It's fake.</strong> Shaving cuts hair at the surface and doesn't affect the follicle. Regrowth <em>feels</em> coarser because the tip is blunt instead of tapered.", src:"Mayo Clinic — Shaving does NOT make hair grow back thicker", url:"https://www.mayoclinic.org/healthy-lifestyle/adult-health/expert-answers/hair-removal/faq-20058427"},
+  {t:"The Amazon rainforest produces 20% of the world's oxygen — it's the lungs of the Earth.", real:false, cat:"Geography", why:"<strong>It's fake — the number is.</strong> The Amazon's trees produce oxygen but its ecosystem consumes almost as much through decay. Most net oxygen comes from ocean phytoplankton.", src:"NASA Earth Observatory — Amazon & oxygen: the 20% claim debunked", url:"https://earthobservatory.nasa.gov/images/145649/the-amazon-and-global-atmosphere"},
+  {t:"A penny dropped from the Empire State Building would kill someone below.", real:false, cat:"Science", why:"<strong>It's fake.</strong> A penny is too light and flat — it flutters, reaches only ~30 mph, and would sting at worst. Mythbusters and physicists have tested it.", src:"MythBusters / Popular Mechanics — Penny drop from Empire State Building", url:"https://www.popularmechanics.com/science/a412/mythbusters-penny-drop/"},
+  {t:"Daddy longlegs have the most potent venom of any spider, but their fangs are too short to bite humans.", real:false, cat:"Animals", why:"<strong>It's fake on both counts.</strong> Their venom is mild to humans, and their fangs <em>can</em> pierce skin slightly — it just doesn't matter. The myth has no source.", src:"Australian Museum — Daddy long-legs venom myth", url:"https://australian.museum/learn/animals/spiders/daddy-long-legs-spider-pholcus-phalangioides/"},
+  {t:"We swallow an average of 8 spiders a year in our sleep.", real:false, cat:"Animals", why:"<strong>It's fake — thankfully.</strong> Spiders avoid sleeping humans (we're big, warm, and breathing). The stat was made up in the 1990s to prove people will believe anything in print — which worked.", src:"Scientific American — We do NOT swallow 8 spiders a year", url:"https://www.scientificamerican.com/article/fact-or-fiction-people-swallow-8-spiders-a-year-while-they-sleep1/"},
+  {t:"Cracking your knuckles gives you arthritis.", real:false, cat:"Human Body", why:"<strong>It's fake.</strong> Multiple large studies found no link. One doctor cracked knuckles on only one hand for 50 years to prove it — both hands were fine. He won an Ig Nobel Prize.", src:"Johns Hopkins Medicine — Cracking knuckles does NOT cause arthritis", url:"https://www.hopkinsarthritis.org/patient-corner/disease-management/knuckle-cracking-and-arthritis/"},
+  {t:"The customer in the first-ever McDonald's was also the first person to say 'supersize it'.", real:false, cat:"Food", why:"<strong>It's fake — we made this one up entirely.</strong> 'Supersize' wasn't introduced until 1992, decades after McDonald's opened in 1940. No first customer quote like that exists.", src:"Encyclopaedia Britannica — McDonald's history & Supersize timeline", url:"https://www.britannica.com/money/McDonalds-Corporation"},
+  {t:"Humans have exactly five senses: sight, hearing, smell, taste, and touch.", real:false, cat:"Human Body", why:"<strong>It's fake.</strong> We have many more — balance, proprioception (where your limbs are), temperature, pain, hunger, and time perception, among others. Aristotle's five was just a starting list.", src:"Encyclopaedia Britannica — Humans have more than five senses", url:"https://www.britannica.com/science/human-sensory-reception"},
+  {t:"Chameleons change colour primarily to camouflage with their surroundings.", real:false, cat:"Animals", why:"<strong>Mostly fake.</strong> Their main reasons are communication and temperature control — mood, mating, and rivalry. Camouflage is a side effect, not the main purpose.", src:"San Diego Zoo — Why chameleons really change colour", url:"https://animals.sandiegozoo.org/animals/chameleon"},
+  {t:"The Sahara is the largest desert in the world.", real:false, cat:"Geography", why:"<strong>It's fake — if you count cold deserts.</strong> Antarctica is the largest desert (it's defined by low rainfall). The Sahara is only the largest <em>hot</em> desert.", src:"Encyclopaedia Britannica — Largest deserts: Antarctica is largest", url:"https://www.britannica.com/science/desert/Desert-features"},
+  {t:"Coffee is a bean that grows on a tree and is roasted like a nut.", real:false, cat:"Food", why:"<strong>It's fake — technically.</strong> Coffee 'beans' are actually seeds inside a fruit (the coffee cherry). What you drink is roasted fruit seeds, not beans at all.", src:"Encyclopaedia Britannica — Coffee 'beans' are actually seeds", url:"https://www.britannica.com/plant/coffee"},
+  {t:"Identical twins have identical fingerprints because they share identical DNA.", real:false, cat:"Human Body", why:"<strong>It's fake.</strong> Fingerprints are shaped by the womb environment — position, pressure, amniotic flow — as much as DNA. Even clones wouldn't match exactly.", src:"Encyclopaedia Britannica — Even identical twins have different fingerprints", url:"https://www.britannica.com/science/fingerprint"},
+];
+
+// --- DIFFICULTY ---
+const DIFFS = {
+  easy:   {key:'easy',   name:'Chill',   emoji:'🌱', lives:5, base:100, step:15},
+  classic:{key:'classic',name:'Classic', emoji:'🎯', lives:3, base:100, step:20},
+  hard:   {key:'hard',   name:'Sneaky',  emoji:'🔥', lives:2, base:150, step:30}
+};
+// The trickiest facts: famous myths almost everyone believes, and real facts that sound invented.
+const TRICKY_KEYS = ["Venus","Bananas are berries","Wombats poop","Sharks existed","Mantis shrimp","jellyfish","lightning is five","Eiffel Tower is about","Octopuses have three","Honey never spoils","Einstein failed","use 10%","Great Wall","Napoleon was","Amazon rainforest produces","Sahara is the largest","exactly five senses","Identical twins","Coffee is a bean","Chameleons change","penny dropped","Daddy longlegs","tongue is the strongest"];
+function isTricky(f){ return TRICKY_KEYS.some(k=>f.t.indexOf(k)!==-1); }
+let difficulty = DIFFS.classic;
+let bests = { easy:{score:0,streak:0,correct:0}, classic:{score:0,streak:0,correct:0}, hard:{score:0,streak:0,correct:0} };
+
+let deck = [];
+let idx = 0;
+let score = 0, streak = 0, bestStreak = 0, bestScore = 0, bestCorrect = 0, lives = 3, round = 0, correctCount = 0, totalAnswered = 0;
+let current = null, answered = false;
+
+const $ = s => document.querySelector(s);
+const startScreen = $('#startScreen'), gameScreen = $('#gameScreen'), overScreen = $('#overScreen');
+const streakVal = $('#streakVal');
+const roundLabel = $('#roundLabel'), progressBar = $('#progressBar');
+const catEl = $('#catEl'), qNumEl = $('#qNumEl'), factText = $('#factText');
+const choicesEl = $('#choicesEl'), feedbackEl = $('#feedbackEl');
+const fbBadge = $('#fbBadge'), fbVerdict = $('#fbVerdict'), fbTitle = $('#fbTitle'), fbPoints = $('#fbPoints'), fbExplain = $('#fbExplain'), nextLabel = $('#nextLabel');
+const proofLabel = $('#proofLabel'), proofSource = $('#proofSource'), learnLink = $('#learnLink'), learnLabel = $('#learnLabel');
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function buildDeck(){
+  let pool = FACTS;
+  if(difficulty.key==='easy') pool = FACTS.filter(f=>!isTricky(f));
+  if(difficulty.key==='hard') pool = FACTS.filter(f=>isTricky(f));
+  deck = shuffle([...pool]); idx=0;
+}
+function renderHearts(){
+  const el = $('#livesEl'); el.innerHTML='';
+  for(let i=0;i<difficulty.lives;i++){
+    const d=document.createElement('div');
+    d.className='heart'+(i>=lives?' lost':''); d.textContent='♥';
+    el.appendChild(d);
+  }
+}
+function updateHUD(){
+  const b = bests[difficulty.key];
+  if(score > b.score) b.score = score;
+  if(bestStreak > b.streak) b.streak = bestStreak;
+  if(correctCount > b.correct) b.correct = correctCount;
+  renderHUD();
+}
+function renderHUD(){
+  const b = bests[difficulty.key];
+  bestScore = b.score; bestCorrect = b.correct;
+  streakVal.textContent = streak;
+  $('#trackCorrect').textContent = correctCount;
+  $('#trackTotal').textContent = totalAnswered;
+  $('#trackScore').textContent = score;
+  $('#trackBestScore').textContent = bestScore;
+  $('#trackBestStreak').textContent = b.streak;
+  $('#titleBestScore').textContent = bestScore;
+  $('#titleBestStreak').textContent = b.streak;
+  $('#titleBestCorrect').textContent = bestCorrect;
+  roundLabel.textContent = 'Round ' + (round);
+  progressBar.style.width = Math.min(100, (totalAnswered % 10 + 1)*10) + '%';
+  renderHearts();
+}
+
+function showFact(){
+  if(idx >= deck.length) buildDeck();
+  current = deck[idx++]; answered=false;
+  round++;
+  catEl.textContent = current.cat;
+  qNumEl.textContent = 'Fact #' + round + ' — is it real?';
+  factText.textContent = '“' + current.t + '”';
+  choicesEl.style.display='grid';
+  feedbackEl.classList.remove('show'); feedbackEl.style.display='none';
+  updateHUD();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function guess(userSaysReal){
+  if(answered || !current) return;
+  answered=true; totalAnswered++;
+  const correct = (userSaysReal === current.real);
+  let pts=0;
+  if(correct){
+    correctCount++; streak++; if(streak>bestStreak) bestStreak=streak;
+    pts = difficulty.base + Math.max(0,(streak-1))*difficulty.step;
+    score += pts;
+  } else {
+    streak=0; lives--;
+  }
+  // Feedback
+  choicesEl.style.display='none';
+  feedbackEl.style.display='block';
+  // force reflow for animation
+  void feedbackEl.offsetWidth;
+  feedbackEl.classList.add('show');
+
+  fbBadge.textContent = correct ? '✓' : '✕';
+  fbBadge.className = 'feedback-badge ' + (correct ? 'correct' : 'wrong');
+  fbVerdict.textContent = current.real ? 'IT WAS REAL' : 'IT WAS FAKE — WE MADE IT UP';
+  fbVerdict.className = 'verdict ' + (current.real ? 'real' : 'fake');
+  fbTitle.innerHTML = correct ? `You called it! <span>nice read</span>` : `Ooh, it got you. <span>that’s the game</span>`;
+  fbPoints.textContent = correct ? ('+'+pts+' pts') : ('−1 life • '+lives+' left');
+  fbPoints.style.background = correct ? 'var(--yellow)' : 'var(--red-bg)';
+  fbPoints.style.color = correct ? '#171412' : '#FFFFFF';
+  fbExplain.innerHTML = current.why;
+  // Proof / source — shown only after answering
+  proofLabel.textContent = current.real ? 'Proof it’s real — source' : 'Proof it’s fake — source that debunks it';
+  proofSource.innerHTML = '<b>' + current.src + '</b>';
+  learnLink.href = current.url;
+  learnLabel.textContent = current.real ? 'Learn more about this fact' : 'See why this one’s a myth';
+  nextLabel.textContent = lives<=0 ? 'See your final score' : 'Next fact';
+  updateHUD();
+  feedbackEl.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function gameOver(){
+  updateHUD();
+  $('#overDiff').textContent = difficulty.emoji + ' ' + difficulty.name;
+  gameScreen.classList.add('hidden'); overScreen.classList.remove('hidden'); startScreen.classList.add('hidden');
+  $('#finalCorrect').textContent = correctCount + ' / ' + totalAnswered;
+  $('#finalScore').textContent = score;
+  $('#finalBestScore').textContent = bestScore;
+  $('#finalStreak').textContent = bestStreak;
+  $('#finalBestCorrect').textContent = bestCorrect;
+  const acc = totalAnswered ? Math.round(correctCount/totalAnswered*100) : 0;
+  $('#finalAcc').textContent = acc + '%';
+  let title, sub;
+  const m = difficulty.base/100;
+  if(score>=1500*m){ title='Certified<br><i>human lie detector.</i>'; sub='That score is genuinely hard to get. You weren\u2019t guessing — you were reading.'; }
+  else if(score>=800*m){ title='Pretty sharp.<br><i>You almost had it.</i>'; sub='You spotted most of the fakes. The sneaky ones near the end are designed to sound extra true.'; }
+  else if(score>=300*m){ title='Not bad<br><i>for a first run.</i>'; sub='This game is rigged to sound convincing. Run it back — you\u2019ll start spotting the tells.'; }
+  else { title='The fakes<br><i>win this round.</i>'; sub='Don\u2019t feel bad — that\u2019s literally the point. Every fake here was written to sound like a textbook.'; }
+  $('#overTitle').innerHTML = title;
+  $('#overSub').textContent = sub;
+  window.scrollTo({top:0});
+}
+
+function startGame(){
+  score=0; streak=0; lives=difficulty.lives; round=0; correctCount=0; totalAnswered=0; // bests persist per difficulty across runs this session
+  buildDeck();
+  startScreen.classList.add('hidden'); overScreen.classList.add('hidden'); gameScreen.classList.remove('hidden');
+  showFact();
+}
+
+function selectDifficulty(key){
+  difficulty = DIFFS[key] || DIFFS.classic;
+  bestStreak = bests[difficulty.key].streak;
+  bestScore = bests[difficulty.key].score;
+  bestCorrect = bests[difficulty.key].correct;
+  document.querySelectorAll('.diff-opt').forEach(el=>{
+    const on = el.dataset.diff===difficulty.key;
+    el.classList.toggle('selected', on);
+    el.setAttribute('aria-checked', on ? 'true' : 'false');
+  });
+  $('#heroLives').textContent = difficulty.lives;
+  $('#howLives').textContent = difficulty.lives;
+  $('#startBtnLabel').textContent = 'Start Guessing — ' + difficulty.name;
+  $('#diffBadge').textContent = difficulty.emoji + ' ' + difficulty.name + ' · ' + difficulty.lives + ' lives';
+  lives = difficulty.lives;
+  renderHUD();
+}
+document.querySelectorAll('.diff-opt').forEach(el=>el.addEventListener('click', ()=>selectDifficulty(el.dataset.diff)));
+
+$('#startBtn').addEventListener('click', startGame);
+$('#againBtn').addEventListener('click', startGame);
+$('#homeBtn').addEventListener('click', ()=>{ updateHUD(); overScreen.classList.add('hidden'); gameScreen.classList.add('hidden'); startScreen.classList.remove('hidden'); window.scrollTo({top:0}); });
+selectDifficulty('classic');
+$('#btnTrue').addEventListener('click', ()=>guess(true));
+$('#btnFake').addEventListener('click', ()=>guess(false));
+$('#nextBtn').addEventListener('click', ()=>{ if(lives<=0) gameOver(); else showFact(); });
+</script>
+</body>
+</html>

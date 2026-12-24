@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="That Sounds Right - the bluff game from Ember 13. Every fact sounds 100% true. About half of them are completely made up. Spot the fakes before you lose all your lives." />
+    <title>That Sounds Right - Ember 13</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #130d0a;
+        --surface: #1e1511;
+        --surface-2: #271b15;
+        --ink: #f6ece2;
+        --ink-soft: #c2b0a1;
+        --line: #3a2a20;
+        --ember: #ff7d38;
+        --ember-deep: #ff9a5c;
+        --gold: #f0b23e;
+        --radius: 18px;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { display: block; max-width: 100%; }
+      a { color: inherit; }
+      h1, h2, h3 {
+        font-family: "Bricolage Grotesque", "Outfit", system-ui, sans-serif;
+        line-height: 1.05;
+        margin: 0;
+        letter-spacing: -0.01em;
+      }
+      p { margin: 0; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      header {
+        position: sticky; top: 0; z-index: 20;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .header-in {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 16px; min-height: 64px;
+      }
+      .wordmark {
+        display: inline-flex; align-items: center; gap: 10px;
+        text-decoration: none; min-height: 44px; padding: 4px 2px;
+        font-family: "Bricolage Grotesque", sans-serif; font-weight: 800;
+        font-size: 1.3rem; letter-spacing: 0.01em;
+      }
+      .wordmark .num { color: var(--ember); }
+      .logo-img { width: 34px; height: 34px; object-fit: cover; border-radius: 9px; flex: none; }
+      nav { display: flex; gap: 4px; }
+      nav a {
+        display: inline-flex; align-items: center; min-height: 40px;
+        padding: 6px 14px; border-radius: 999px; text-decoration: none;
+        font-weight: 500; color: var(--ink-soft);
+      }
+      nav a:hover, nav a:focus-visible { color: var(--ink); background: var(--surface-2); }
+      nav a.active { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ember); border-radius: 6px; }
+
+      main { padding: 34px 0 10px; }
+
+      /* ---------- Banner / game stage ---------- */
+      .stage {
+        border-radius: 22px; overflow: hidden;
+        border: 1px solid var(--line);
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+        background: #0d1b16;
+      }
+      /* Static preview of the game, in the game's own dark-green / cream identity */
+      .preview {
+        background:
+          radial-gradient(120% 90% at 50% 0%, #173528 0%, #0d1b16 62%);
+        padding: clamp(20px, 4.5vw, 44px);
+        color: #f3ecd9;
+      }
+      .preview-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+      .preview-brand { display: flex; align-items: center; gap: 16px; }
+      .qmark {
+        width: 74px; height: 74px; flex: none; border-radius: 50%;
+        border: 3px solid #f3ecd9; display: grid; place-items: center;
+        font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 2rem;
+        color: #f3ecd9; background: rgba(243, 236, 217, 0.06);
+      }
+      .qmark .bang { color: #ff5a3c; }
+      .preview-brand .bluff {
+        font-family: "Bricolage Grotesque", sans-serif; font-weight: 700;
+        font-size: clamp(1.5rem, 4vw, 2.3rem); line-height: 1.02;
+      }
+      .preview-brand .bluff em { font-weight: 500; font-size: 0.62em; display: block; font-style: italic; }
+      .preview-brand .bluff .u { box-shadow: inset 0 -4px 0 var(--ember); }
+      .hearts { color: #ff5a4e; font-size: 1.35rem; letter-spacing: 4px; padding-top: 6px; }
+      .fact-card {
+        background: #f7f1de; color: #20301f; border-radius: 16px;
+        max-width: 620px; margin: clamp(22px, 4vw, 38px) auto 0;
+        padding: clamp(20px, 3.5vw, 32px); text-align: center;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      }
+      .fact-card .kicker {
+        display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em;
+        color: #5c7350; background: #e3ead2; border-radius: 999px; padding: 4px 12px; margin-bottom: 12px;
+      }
+      .fact-card .fact {
+        font-family: "Bricolage Grotesque", sans-serif; font-weight: 600;
+        font-size: clamp(1.25rem, 3.4vw, 1.7rem); line-height: 1.3;
+      }
+      .preview-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: clamp(20px, 3.5vw, 30px); }
+      .preview-btns span {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-weight: 600; color: #fff; border-radius: 999px; padding: 12px 26px;
+        font-size: 1.02rem;
+      }
+      .preview-btns .right { background: #58a83c; }
+      .preview-btns .fake { background: #e8402a; }
+      .game-frame { display: none; }
+      .game-frame.on { display: block; }
+      .game-frame iframe {
+        display: block; width: 100%; border: 0;
+        height: min(80vh, 780px); min-height: 560px; background: #0d1b16;
+      }
+
+      /* ---------- Title block ---------- */
+      .title-block { padding: clamp(28px, 5vw, 46px) 0 0; }
+      h1.game-title {
+        font-size: clamp(2.4rem, 7.5vw, 4.2rem); font-weight: 800;
+        text-transform: uppercase; letter-spacing: 0.005em;
+      }
+      .lede { margin-top: 14px; color: var(--ink-soft); font-size: 1.12rem; max-width: 38em; }
+      .play-row { margin-top: 26px; }
+      .btn-play {
+        display: inline-flex; align-items: center; gap: 12px;
+        background: linear-gradient(180deg, #ff8a3d, #f96a1b);
+        color: #fff; border: 0; cursor: pointer;
+        font-family: "Bricolage Grotesque", sans-serif; font-weight: 800;
+        font-size: 1.35rem; letter-spacing: 0.06em;
+        padding: 18px 46px; border-radius: 999px;
+        box-shadow: 0 12px 34px rgba(255, 110, 30, 0.35);
+        text-decoration: none;
+      }
+      .btn-play:hover, .btn-play:focus-visible { filter: brightness(1.07); }
+      .btn-play .arrow { font-weight: 600; }
+
+      /* ---------- Features ---------- */
+      .features {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+        margin: clamp(34px, 6vw, 54px) 0 8px;
+      }
+      .feature { text-align: center; padding: 10px 8px; }
+      .feature .ring {
+        width: 76px; height: 76px; margin: 0 auto 12px; border-radius: 50%;
+        border: 1.5px solid var(--line); background: var(--surface);
+        display: grid; place-items: center;
+      }
+      .feature .ring svg { width: 34px; height: 34px; }
+      .feature h3 { font-size: 1.08rem; font-weight: 700; }
+      @media (max-width: 640px) {
+        .features { grid-template-columns: 1fr; gap: 6px; }
+        .game-frame iframe { min-height: 520px; }
+      }
+
+      footer { border-top: 1px solid var(--line); margin-top: 44px; }
+      .footer-in {
+        display: flex; align-items: center; justify-content: center;
+        min-height: 64px; color: var(--ink-soft); font-size: 0.95rem; text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-in">
+        <a class="wordmark" href="/" aria-label="Ember 13 - home">
+          <img class="logo-img" src="../ember13-logo.jpg" alt="The Ember 13 logo: an orange faceted ember gem with a gold flame" />
+          EMBER&nbsp;<span class="num">13</span>
+        </a>
+        <nav aria-label="Site">
+          <a href="/#games" class="active">Games</a>
+          <a href="/#about">About</a>
+          <a href="mailto:contact@ember13.com">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- Banner: a preview of the game; Play Now swaps in the game itself -->
+      <div class="stage" id="stage">
+        <div class="preview" id="preview" aria-hidden="true">
+          <div class="preview-top">
+            <div class="preview-brand">
+              <span class="qmark">?<span class="bang">!</span></span>
+              <span class="bluff"><em>The</em><span class="u">bluff game</span></span>
+            </div>
+            <span class="hearts">&#10084;&#10084;&#10084;</span>
+          </div>
+          <div class="fact-card">
+            <span class="kicker">DID YOU KNOW?</span>
+            <p class="fact">Octopuses have three hearts - and two of them stop beating when they swim.</p>
+          </div>
+          <div class="preview-btns">
+            <span class="right">&#10003; Sounds Right</span>
+            <span class="fake">&#10005; Sounds Fake</span>
+          </div>
+        </div>
+        <div class="game-frame" id="gameFrame">
+          <iframe id="gameIframe" title="That Sounds Right - the game" loading="lazy" allow="autoplay"></iframe>
+        </div>
+      </div>
+
+      <div class="title-block">
+        <h1 class="game-title">That Sounds Right</h1>
+        <p class="lede">
+          Every fact sounds 100% true - about half of them are completely
+          made up. Spot the fakes before you lose all your lives.
+        </p>
+        <div class="play-row">
+          <button class="btn-play" id="playBtn" type="button">PLAY NOW <span class="arrow">&rarr;</span></button>
+        </div>
+      </div>
+
+      <div class="features">
+        <div class="feature">
+          <div class="ring">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#ff7d38" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5V5.5"/><path d="M20 18H8"/></svg>
+          </div>
+          <h3>Read the Fact</h3>
+        </div>
+        <div class="feature">
+          <div class="ring">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#ff7d38" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 21 21"/><path d="M10.5 8.2c.1-1 2.6-1.2 2.6.5 0 1.3-1.6 1.4-1.6 2.6"/><circle cx="11.2" cy="14.4" r="0.4" fill="#ff7d38"/></svg>
+          </div>
+          <h3>Spot the Fake</h3>
+        </div>
+        <div class="feature">
+          <div class="ring">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#ff7d38" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V6Z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
+          </div>
+          <h3>Proof Every Guess</h3>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap footer-in">
+        <span>&copy; 2026 Ember13 Labs</span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var btn = document.getElementById('playBtn');
+        var preview = document.getElementById('preview');
+        var frame = document.getElementById('gameFrame');
+        var iframe = document.getElementById('gameIframe');
+        var stage = document.getElementById('stage');
+        var loaded = false;
+        btn.addEventListener('click', function () {
+          if (!loaded) {
+            iframe.src = 'game.html';
+            loaded = true;
+          }
+          preview.style.display = 'none';
+          frame.classList.add('on');
+          btn.textContent = 'NOW PLAYING';
+          btn.disabled = true;
+          btn.style.opacity = '0.75';
+          btn.style.cursor = 'default';
+          stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          try { iframe.focus(); } catch (e) {}
+        });
+      })();
+    </script>
+  </body>
+</html>
