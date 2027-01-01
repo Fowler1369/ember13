@@ -194,6 +194,8 @@
   .ytStage{display:none;margin-top:14px;border:1px solid var(--edge2);border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9;position:relative;z-index:2}
   .ytStage.show{display:block}
   .ytStage iframe{display:block;width:100%;height:100%;border:0}
+  #adTestDot{position:fixed;right:6px;bottom:6px;z-index:99;width:22px;height:22px;border-radius:50%;border:0;background:transparent;color:#fff;opacity:.14;font-size:18px;line-height:1;cursor:pointer;padding:0}
+  #adTestDot:hover{opacity:.5}
 </style>
 </head>
 <body>
@@ -692,7 +694,7 @@ function pickAd(){
 }
 function startAd(){
   if (state.ad.active || !state.playing) return;
-  state.ad.active = true; state.ad.idx = pickAd(); state.ad.lastIdx = state.ad.idx;
+  state.ad.active = true; state.ad.idx = (state.ad.forceIdx != null) ? state.ad.forceIdx : pickAd(); state.ad.forceIdx = null; state.ad.lastIdx = state.ad.idx;
   state.ad.resumeStation = state.station;
   stopStationAudio(state.station);
   if (isYT(state.station)) { /* stream stays loaded, just paused */ }
@@ -809,6 +811,14 @@ $('prevBtn').addEventListener('click', function(){
   else if (state.station === 'gen'){ newGenTrack(false); updateNowPlaying(); }
   else if (isYT(state.station)){ if (ytPlayer && ytPlayerReady){ try { ytPlayer.previousVideo(); } catch(e){} } else if (ytManual){ ytPost('previousVideo'); } }
 });
+$('adTestDot').addEventListener('click', function(){
+  if (state.ad.active) return;
+  if (state.ad.testIdx == null) state.ad.testIdx = 0;
+  state.ad.forceIdx = state.ad.testIdx;
+  state.ad.testIdx = (state.ad.testIdx + 1) % ADS.length;
+  if (!state.playing) setPlaying(true);
+  setTimeout(startAd, state.playing ? 60 : 350);
+});
 var volEl = $('vol');
 function applyVolume(){
   var v = parseInt(volEl.value, 10);
@@ -898,5 +908,6 @@ updateTransportUI();
 requestAnimationFrame(drawWave);
 setInterval(function(){ if (isYT(state.station) && state.playing) updateNowPlaying(); }, 4000);
 </script>
+  <button id="adTestDot" title="" aria-label="ad test">&#8226;</button>
 </body>
 </html>
