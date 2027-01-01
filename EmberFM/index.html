@@ -386,6 +386,7 @@ var GLYPHS = {
   pine: '<svg viewBox="0 0 24 24" fill="#7ce79e"><path d="M12 2 6 10h3.4L5 16h5.6v6h2.8v-6H19l-4.4-6H18L12 2z"/></svg>'
 };
 </script>
+  <button id="adTestDot" title="" aria-label="ad test">&#8226;</button>
 <script>
 /* ================= state ================= */
 var $ = function(id){ return document.getElementById(id); };
@@ -908,6 +909,5 @@ updateTransportUI();
 requestAnimationFrame(drawWave);
 setInterval(function(){ if (isYT(state.station) && state.playing) updateNowPlaying(); }, 4000);
 </script>
-  <button id="adTestDot" title="" aria-label="ad test">&#8226;</button>
 </body>
 </html>
