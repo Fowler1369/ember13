@@ -369,7 +369,14 @@ var ADS = [
   { name: 'Wizardo\'s Potions',sub: 'if it glows, shake it',         badge: 'WZ',  file: 'assets/spots/spot-wizardos-potions.mp3?v=3' },
   { name: 'DayFlip',          sub: 'your schedule, on your side',   badge: 'DF',  file: 'assets/spots/spot-dayflip.mp3?v=3' },
   { name: 'Gnome Retrieval',  sub: 'no questions asked',            badge: 'GR',  file: 'assets/spots/spot-gnome-retrieval.mp3?v=3' },
-  { name: 'Fowler Leather',   sub: 'fowlerleather.com',             badge: 'FW',  file: 'assets/spots/spot-fowler-leather-website.mp3?v=3' }
+  { name: 'Fowler Leather',   sub: 'fowlerleather.com',             badge: 'FW',  file: 'assets/spots/spot-fowler-leather-website.mp3?v=3' },
+  { name: 'Brad\'s Bakery',   sub: 'yes, the baker is bread',       badge: 'BB',  file: 'assets/spots/spot-brads-bakery.mp3?v=3' },
+  { name: 'Pine Oaks Realty', sub: 'you\'ll know everyone by Friday', badge: 'PR',  file: 'assets/spots/spot-pine-oaks-realty.mp3?v=3' },
+  { name: 'One More Night Kits', sub: 'the second night is worse',  badge: 'OM',  file: 'assets/spots/spot-one-more-night-kits.mp3?v=3' },
+  { name: 'Ember 13 Labs',    sub: 'now hiring: everything',        badge: 'LB',  file: 'assets/spots/spot-ember13-hiring.mp3?v=3' },
+  { name: 'Pine Oaks Library',sub: 'the books thank you',           badge: 'PL',  file: 'assets/spots/spot-pine-oaks-library.mp3?v=3' },
+  { name: 'M3 Screw Emporium',sub: 'fits no known board hole',      badge: 'M3',  file: 'assets/spots/spot-m3-emporium.mp3?v=3' },
+  { name: 'Cricket Farm',     sub: 'delivered Mondays',             badge: 'CF',  file: 'assets/spots/spot-cricket-farm.mp3?v=3' }
 ];
 var STATIONS = {
   gen:   { title: 'Gen Lofi',       sub: 'Endless lofi, generated live in your browser. Never the same twice.', meta: 'LIVE GEN \u2022 PROCEDURAL', eng: 'SOURCE: WEB AUDIO SYNTH', glyph: 'wave' },
@@ -690,8 +697,13 @@ function selectStation(s, autoplay){
 
 /* ================= ads ================= */
 function pickAd(){
-  var i; do { i = Math.floor(Math.random()*ADS.length); } while (ADS.length > 1 && i === state.ad.lastIdx);
-  return i;
+  if (!state.ad.bag || !state.ad.bag.length){
+    var b = ADS.map(function(_, i){ return i; });
+    for (var k = b.length - 1; k > 0; k--){ var r = Math.floor(Math.random() * (k + 1)); var t = b[k]; b[k] = b[r]; b[r] = t; }
+    if (b.length > 1 && b[b.length - 1] === state.ad.lastIdx){ var t2 = b[b.length - 1]; b[b.length - 1] = b[0]; b[0] = t2; }
+    state.ad.bag = b;
+  }
+  return state.ad.bag.pop();
 }
 function startAd(){
   if (state.ad.active || !state.playing) return;
@@ -745,7 +757,7 @@ function renderAdCard(){
     $('ringFg').style.strokeDashoffset = String(150.8 * frac);
   } else {
     card.classList.remove('active');
-    var next = ADS[(state.ad.lastIdx + 1 + ADS.length) % ADS.length] || ADS[0];
+    var next = (state.ad.bag && state.ad.bag.length) ? ADS[state.ad.bag[state.ad.bag.length - 1]] : ADS[(state.ad.lastIdx + 1 + ADS.length) % ADS.length] || ADS[0];
     var upcoming = state.ad.lastIdx >= 0 ? next : ADS[0];
     $('spotBadge').textContent = upcoming.badge;
     $('spotKicker').innerHTML = 'AD BREAK &bull; SPONSOR';
