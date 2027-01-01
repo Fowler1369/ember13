@@ -511,7 +511,7 @@ function startGen(){
   genGain.gain.cancelScheduledValues(AC.currentTime);
   genGain.gain.setTargetAtTime(1, AC.currentTime, 0.3);
   gen.timer = setInterval(function(){
-    while (gen.nextTime < AC.currentTime + 0.14) scheduleBeat();
+    while (gen.nextTime < AC.currentTime + 1.6) scheduleBeat();
   }, 27);
 }
 function stopGen(){
