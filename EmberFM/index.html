@@ -167,26 +167,26 @@
     border-color:rgba(75,224,127,.8);box-shadow:0 0 34px rgba(75,224,127,.45), inset 0 2px 8px rgba(255,255,255,.3);color:#06280f}
 
   /* ---------- ad card ---------- */
-  .adCard{
+  .spotCard{
     margin-top:18px;background:linear-gradient(180deg,var(--panel2),var(--panel));
     border:1px solid var(--edge);border-radius:18px;padding:14px 16px;
     display:flex;align-items:center;gap:14px;position:relative;
   }
-  .adCard.active{border-color:rgba(255,165,61,.7);box-shadow:0 0 22px rgba(255,140,40,.18)}
-  .adBadge{width:56px;height:56px;flex:none;border:1.5px solid rgba(255,165,61,.55);border-radius:13px;
+  .spotCard.active{border-color:rgba(255,165,61,.7);box-shadow:0 0 22px rgba(255,140,40,.18)}
+  .spotBadge{width:56px;height:56px;flex:none;border:1.5px solid rgba(255,165,61,.55);border-radius:13px;
     display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;
     font-size:15px;color:var(--amber);background:rgba(255,165,61,.06);text-align:center;line-height:1.15}
-  .adText{flex:1;min-width:0}
-  .adText .adKicker{font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:var(--amber)}
-  .adText .adName{font-size:19px;font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .adText .adSub{font-size:13px;color:var(--dim);margin-top:1px}
-  .adRight{flex:none;text-align:center}
-  .adRight .ringWrap{position:relative;width:56px;height:56px;margin:0 auto}
-  .adRight svg.ring{width:56px;height:56px;transform:rotate(-90deg)}
-  .adRight .ringBg{fill:none;stroke:#2c2c30;stroke-width:4}
-  .adRight .ringFg{fill:none;stroke:var(--amber);stroke-width:4;stroke-linecap:round}
-  .adRight .backIn{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--faint);margin-top:4px}
-  .adRight .backT{font-family:var(--mono);font-size:16.5px;font-weight:600}
+  .spotText{flex:1;min-width:0}
+  .spotText .spotKicker{font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:var(--amber)}
+  .spotText .spotName{font-size:19px;font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .spotText .spotSub{font-size:13px;color:var(--dim);margin-top:1px}
+  .spotRight{flex:none;text-align:center}
+  .spotRight .ringWrap{position:relative;width:56px;height:56px;margin:0 auto}
+  .spotRight svg.ring{width:56px;height:56px;transform:rotate(-90deg)}
+  .spotRight .ringBg{fill:none;stroke:#2c2c30;stroke-width:4}
+  .spotRight .ringFg{fill:none;stroke:var(--amber);stroke-width:4;stroke-linecap:round}
+  .spotRight .backIn{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--faint);margin-top:4px}
+  .spotRight .backT{font-family:var(--mono);font-size:16.5px;font-weight:600}
   .adTest{margin-top:12px;width:100%;background:none;border:1px dashed var(--edge2);border-radius:12px;
     color:var(--dim);font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;padding:6px}
   .adTest:active{color:var(--amber);border-color:var(--amber)}
@@ -194,8 +194,8 @@
   .ytStage{display:none;margin-top:14px;border:1px solid var(--edge2);border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9;position:relative;z-index:2}
   .ytStage.show{display:block}
   .ytStage iframe{display:block;width:100%;height:100%;border:0}
-  #adTestDot{position:fixed;right:6px;bottom:6px;z-index:99;width:22px;height:22px;border-radius:50%;border:0;background:transparent;color:#fff;opacity:.06;font-size:11px;line-height:1;cursor:pointer;padding:0}
-  #adTestDot:hover{opacity:.35}
+  #spotDot{position:fixed;right:6px;bottom:6px;z-index:99;width:22px;height:22px;border-radius:50%;border:0;background:transparent;color:#fff;opacity:.06;font-size:11px;line-height:1;cursor:pointer;padding:0}
+  #spotDot:hover{opacity:.35}
 </style>
 </head>
 <body>
@@ -298,14 +298,14 @@
     </button>
   </div>
 
-  <section class="adCard" id="adCard">
-    <div class="adBadge" id="adBadge">FL</div>
-    <div class="adText">
-      <div class="adKicker" id="adKicker">AD BREAK &bull; SPONSOR</div>
-      <div class="adName" id="adName">Fowler Leather</div>
-      <div class="adSub" id="adSub">handmade in Pine Oaks</div>
+  <section class="spotCard" id="spotCard">
+    <div class="spotBadge" id="spotBadge">FL</div>
+    <div class="spotText">
+      <div class="spotKicker" id="spotKicker">AD BREAK &bull; SPONSOR</div>
+      <div class="spotName" id="spotName">Fowler Leather</div>
+      <div class="spotSub" id="spotSub">handmade in Pine Oaks</div>
     </div>
-    <div class="adRight">
+    <div class="spotRight">
       <div class="ringWrap">
         <svg class="ring" viewBox="0 0 56 56">
           <circle class="ringBg" cx="28" cy="28" r="24"></circle>
@@ -321,7 +321,7 @@
 </div>
 
 <audio id="bulletinAudio" preload="auto"></audio>
-<audio id="adAudio" preload="auto"></audio>
+<audio id="spotAudio" preload="auto"></audio>
 
 <script>
 /* ================================================================
@@ -360,16 +360,16 @@ var BULLETINS = [
   { n: 10, title: 'The Meteor Shower Spelled Something',  file: 'assets/bulletins/bulletin-10.mp3' }
 ];
 var ADS = [
-  { name: 'Fowler Leather',   sub: 'handmade in Pine Oaks',              badge: 'FL',  file: 'assets/ads/ad-fowler-leather.mp3' },
-  { name: 'Ember FM ident',   sub: 'Ember 13',                      badge: '13',  file: 'assets/ads/ad-ember13-ident.mp3' },
-  { name: 'Sidescroll',       sub: 'join the quiet',                badge: 'SS',  file: 'assets/ads/ad-sidescroll.mp3' },
-  { name: 'Pine Oaks Springs',sub: 'bottled at the glowing lake',   badge: 'PO',  file: 'assets/ads/ad-pine-oaks-springs.mp3' },
-  { name: 'Spark',            sub: 'your desk was lonely',          badge: 'SK',  file: 'assets/ads/ad-spark.mp3' },
-  { name: 'Pine Oaks Tourism',sub: 'come for the quiet',            badge: 'TB',  file: 'assets/ads/ad-pine-oaks-tourism.mp3' },
-  { name: 'Wizardo\'s Potions',sub: 'if it glows, shake it',         badge: 'WZ',  file: 'assets/ads/ad-wizardos-potions.mp3' },
-  { name: 'DayFlip',          sub: 'your schedule, on your side',   badge: 'DF',  file: 'assets/ads/ad-dayflip.mp3' },
-  { name: 'Gnome Retrieval',  sub: 'no questions asked',            badge: 'GR',  file: 'assets/ads/ad-gnome-retrieval.mp3' },
-  { name: 'Fowler Leather',   sub: 'fowlerleather.com',             badge: 'FW',  file: 'assets/ads/ad-fowler-leather-website.mp3' }
+  { name: 'Fowler Leather',   sub: 'handmade in Pine Oaks',              badge: 'FL',  file: 'assets/spots/spot-fowler-leather.mp3' },
+  { name: 'Ember FM ident',   sub: 'Ember 13',                      badge: '13',  file: 'assets/spots/spot-ember13-ident.mp3' },
+  { name: 'Sidescroll',       sub: 'join the quiet',                badge: 'SS',  file: 'assets/spots/spot-sidescroll.mp3' },
+  { name: 'Pine Oaks Springs',sub: 'bottled at the glowing lake',   badge: 'PO',  file: 'assets/spots/spot-pine-oaks-springs.mp3' },
+  { name: 'Spark',            sub: 'your desk was lonely',          badge: 'SK',  file: 'assets/spots/spot-spark.mp3' },
+  { name: 'Pine Oaks Tourism',sub: 'come for the quiet',            badge: 'TB',  file: 'assets/spots/spot-pine-oaks-tourism.mp3' },
+  { name: 'Wizardo\'s Potions',sub: 'if it glows, shake it',         badge: 'WZ',  file: 'assets/spots/spot-wizardos-potions.mp3' },
+  { name: 'DayFlip',          sub: 'your schedule, on your side',   badge: 'DF',  file: 'assets/spots/spot-dayflip.mp3' },
+  { name: 'Gnome Retrieval',  sub: 'no questions asked',            badge: 'GR',  file: 'assets/spots/spot-gnome-retrieval.mp3' },
+  { name: 'Fowler Leather',   sub: 'fowlerleather.com',             badge: 'FW',  file: 'assets/spots/spot-fowler-leather-website.mp3' }
 ];
 var STATIONS = {
   gen:   { title: 'Gen Lofi',       sub: 'Endless lofi, generated live in your browser. Never the same twice.', meta: 'LIVE GEN \u2022 PROCEDURAL', eng: 'SOURCE: WEB AUDIO SYNTH', glyph: 'wave' },
@@ -386,7 +386,7 @@ var GLYPHS = {
   pine: '<svg viewBox="0 0 24 24" fill="#7ce79e"><path d="M12 2 6 10h3.4L5 16h5.6v6h2.8v-6H19l-4.4-6H18L12 2z"/></svg>'
 };
 </script>
-  <button id="adTestDot" title="" aria-label="ad test">&#8226;</button>
+  <button id="spotDot" title="" aria-label="ad test">&#8226;</button>
 <script>
 /* ================= state ================= */
 var $ = function(id){ return document.getElementById(id); };
@@ -398,7 +398,7 @@ var state = {
   adClock: AD_INTERVAL,
   ytLoadedFor: null, ytReady: false, ytCheckTimer: null
 };
-var bulletinAudio = $('bulletinAudio'), adAudio = $('adAudio');
+var bulletinAudio = $('bulletinAudio'), spotAudio = $('spotAudio');
 
 /* ================= Web Audio (gen + mp3 elements) ================= */
 var AC = null, masterGain = null, analyser = null, genGain = null, audioReady = false;
@@ -413,7 +413,7 @@ function initAudio(){
     masterGain.connect(analyser); analyser.connect(AC.destination);
     genGain = AC.createGain(); genGain.gain.value = 0; genGain.connect(masterGain);
     var bs = AC.createMediaElementSource(bulletinAudio); bs.connect(masterGain);
-    var as = AC.createMediaElementSource(adAudio); as.connect(masterGain);
+    var as = AC.createMediaElementSource(spotAudio); as.connect(masterGain);
     audioReady = true;
   } catch(e){ audioReady = false; }
 }
@@ -660,8 +660,8 @@ function setPlaying(on){
   initAudio(); resumeCtx();
   state.playing = on;
   if (state.ad.active){
-    if (on){ var p = adAudio.play(); if (p && p.catch) p.catch(function(){}); }
-    else adAudio.pause();
+    if (on){ var p = spotAudio.play(); if (p && p.catch) p.catch(function(){}); }
+    else spotAudio.pause();
   } else if (on){ startStationAudio(state.station); }
   else { stopStationAudio(state.station); }
   updateTransportUI();
@@ -699,15 +699,15 @@ function startAd(){
   state.ad.resumeStation = state.station;
   stopStationAudio(state.station);
   if (isYT(state.station)) { /* stream stays loaded, just paused */ }
-  adAudio.src = ADS[state.ad.idx].file;
-  var p = adAudio.play(); if (p && p.catch) p.catch(function(){ endAd(); });
+  spotAudio.src = ADS[state.ad.idx].file;
+  var p = spotAudio.play(); if (p && p.catch) p.catch(function(){ endAd(); });
   renderAdCard();
   updateTransportUI();
 }
 function endAd(silent){
   if (!state.ad.active) return;
   state.ad.active = false;
-  adAudio.pause(); adAudio.removeAttribute('src'); adAudio.load();
+  spotAudio.pause(); spotAudio.removeAttribute('src'); spotAudio.load();
   state.adClock = AD_INTERVAL; state.bulletinsSinceAd = 0;
   renderAdCard();
   if (!silent && state.playing){
@@ -716,8 +716,8 @@ function endAd(silent){
   }
   updateTransportUI();
 }
-adAudio.addEventListener('ended', function(){ endAd(); });
-adAudio.addEventListener('loadedmetadata', renderAdCard);
+spotAudio.addEventListener('ended', function(){ endAd(); });
+spotAudio.addEventListener('loadedmetadata', renderAdCard);
 setInterval(function(){
   if (state.ad.active){ renderAdCard(); return; }
   if (state.playing && !isYT(state.station) || state.playing && isYT(state.station)){
@@ -730,27 +730,27 @@ setInterval(function(){
 }, 1000);
 function fmt(sec){ sec = Math.max(0, Math.ceil(sec)); return Math.floor(sec/60) + ':' + ('0' + (sec%60)).slice(-2); }
 function renderAdCard(){
-  var card = $('adCard');
+  var card = $('spotCard');
   if (state.ad.active){
     var a = ADS[state.ad.idx];
     card.classList.add('active');
-    $('adBadge').textContent = a.badge;
-    $('adKicker').innerHTML = 'AD BREAK &bull; NOW PLAYING';
-    $('adName').textContent = a.name;
-    $('adSub').textContent = a.sub;
+    $('spotBadge').textContent = a.badge;
+    $('spotKicker').innerHTML = 'AD BREAK &bull; NOW PLAYING';
+    $('spotName').textContent = a.name;
+    $('spotSub').textContent = a.sub;
     $('backInLab').textContent = 'BACK IN';
-    var remain = (adAudio.duration && isFinite(adAudio.duration)) ? Math.max(0, adAudio.duration - adAudio.currentTime) : 0;
+    var remain = (spotAudio.duration && isFinite(spotAudio.duration)) ? Math.max(0, spotAudio.duration - spotAudio.currentTime) : 0;
     $('backT').textContent = fmt(remain);
-    var frac = (adAudio.duration && isFinite(adAudio.duration) && adAudio.duration > 0) ? (adAudio.currentTime / adAudio.duration) : 0;
+    var frac = (spotAudio.duration && isFinite(spotAudio.duration) && spotAudio.duration > 0) ? (spotAudio.currentTime / spotAudio.duration) : 0;
     $('ringFg').style.strokeDashoffset = String(150.8 * frac);
   } else {
     card.classList.remove('active');
     var next = ADS[(state.ad.lastIdx + 1 + ADS.length) % ADS.length] || ADS[0];
     var upcoming = state.ad.lastIdx >= 0 ? next : ADS[0];
-    $('adBadge').textContent = upcoming.badge;
-    $('adKicker').innerHTML = 'AD BREAK &bull; SPONSOR';
-    $('adName').textContent = upcoming.name;
-    $('adSub').textContent = upcoming.sub;
+    $('spotBadge').textContent = upcoming.badge;
+    $('spotKicker').innerHTML = 'AD BREAK &bull; SPONSOR';
+    $('spotName').textContent = upcoming.name;
+    $('spotSub').textContent = upcoming.sub;
     $('backInLab').textContent = state.station === 'pine' ? 'EVERY 3 BULLETINS' : 'NEXT BREAK IN';
     $('backT').textContent = state.station === 'pine' ? (3 - state.bulletinsSinceAd) + ' to go' : fmt(state.adClock);
     $('ringFg').style.strokeDashoffset = '0';
@@ -812,7 +812,7 @@ $('prevBtn').addEventListener('click', function(){
   else if (state.station === 'gen'){ newGenTrack(false); updateNowPlaying(); }
   else if (isYT(state.station)){ if (ytPlayer && ytPlayerReady){ try { ytPlayer.previousVideo(); } catch(e){} } else if (ytManual){ ytPost('previousVideo'); } }
 });
-$('adTestDot').addEventListener('click', function(){
+$('spotDot').addEventListener('click', function(){
   if (state.ad.active) return;
   if (state.ad.testIdx == null) state.ad.testIdx = 0;
   state.ad.forceIdx = state.ad.testIdx;
@@ -828,7 +828,7 @@ function applyVolume(){
   $('volPct').textContent = v + '%';
   var curved = Math.pow(state.volume, 1.6);
   if (audioReady && masterGain) masterGain.gain.setTargetAtTime(curved, AC.currentTime, 0.03);
-  if (!audioReady){ bulletinAudio.volume = state.volume; adAudio.volume = state.volume; }
+  if (!audioReady){ bulletinAudio.volume = state.volume; spotAudio.volume = state.volume; }
   ytSetVolume(v);
   if (!state.playing && !state.ad.active) $('dbRead').textContent = '\u2014 dB';
   else if (state.volume > 0) $('dbRead').textContent = (20*Math.log10(curved)).toFixed(1) + ' dB';
