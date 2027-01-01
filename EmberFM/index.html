@@ -817,8 +817,8 @@ $('adTestDot').addEventListener('click', function(){
   if (state.ad.testIdx == null) state.ad.testIdx = 0;
   state.ad.forceIdx = state.ad.testIdx;
   state.ad.testIdx = (state.ad.testIdx + 1) % ADS.length;
-  if (!state.playing) setPlaying(true);
-  setTimeout(startAd, state.playing ? 60 : 350);
+  if (state.playing){ startAd(); }
+  else { setPlaying(true); setTimeout(startAd, 350); }
 });
 var volEl = $('vol');
 function applyVolume(){
