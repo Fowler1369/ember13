@@ -314,7 +314,6 @@
       <div class="backT" id="backT">4:00</div>
     </div>
   </section>
-  <button class="adTest" id="adNowBtn">&#9654; PLAY AN AD BREAK NOW</button>
 
   <p class="foot">GEN LOFI IS SYNTHESIZED LIVE &bull; LOFI / METAL / ALT PLAY VIA YOUTUBE<br/>EMBER FM DOESN'T CLAIM TO OWN ANYTHING PLAYING HERE - ALL MUSIC &amp; AUDIO BELONGS TO ITS RESPECTIVE OWNERS</p>
 </div>
@@ -362,7 +361,13 @@ var ADS = [
   { name: 'Fowler Leather',   sub: 'handmade in Pine Oaks',              badge: 'FL',  file: 'assets/ads/ad-fowler-leather.mp3' },
   { name: 'Ember FM ident',   sub: 'Ember 13',                      badge: '13',  file: 'assets/ads/ad-ember13-ident.mp3' },
   { name: 'Sidescroll',       sub: 'join the quiet',                badge: 'SS',  file: 'assets/ads/ad-sidescroll.mp3' },
-  { name: 'Pine Oaks Springs',sub: 'bottled at the glowing lake',   badge: 'PO',  file: 'assets/ads/ad-pine-oaks-springs.mp3' }
+  { name: 'Pine Oaks Springs',sub: 'bottled at the glowing lake',   badge: 'PO',  file: 'assets/ads/ad-pine-oaks-springs.mp3' },
+  { name: 'Spark',            sub: 'your desk was lonely',          badge: 'SK',  file: 'assets/ads/ad-spark.mp3' },
+  { name: 'Pine Oaks Tourism',sub: 'come for the quiet',            badge: 'TB',  file: 'assets/ads/ad-pine-oaks-tourism.mp3' },
+  { name: 'Wizardo's Potions',sub: 'if it glows, shake it',         badge: 'WZ',  file: 'assets/ads/ad-wizardos-potions.mp3' },
+  { name: 'DayFlip',          sub: 'your schedule, on your side',   badge: 'DF',  file: 'assets/ads/ad-dayflip.mp3' },
+  { name: 'Gnome Retrieval',  sub: 'no questions asked',            badge: 'GR',  file: 'assets/ads/ad-gnome-retrieval.mp3' },
+  { name: 'Fowler Leather',   sub: 'fowlerleather.com',             badge: 'FW',  file: 'assets/ads/ad-fowler-leather-website.mp3' }
 ];
 var STATIONS = {
   gen:   { title: 'Gen Lofi',       sub: 'Endless lofi, generated live in your browser. Never the same twice.', meta: 'LIVE GEN \u2022 PROCEDURAL', eng: 'SOURCE: WEB AUDIO SYNTH', glyph: 'wave' },
@@ -803,10 +808,6 @@ $('prevBtn').addEventListener('click', function(){
   if (state.station === 'pine'){ state.bulletinIdx = (state.bulletinIdx + BULLETINS.length - 1) % BULLETINS.length; loadBulletin(state.playing); }
   else if (state.station === 'gen'){ newGenTrack(false); updateNowPlaying(); }
   else if (isYT(state.station)){ if (ytPlayer && ytPlayerReady){ try { ytPlayer.previousVideo(); } catch(e){} } else if (ytManual){ ytPost('previousVideo'); } }
-});
-$('adNowBtn').addEventListener('click', function(){
-  if (!state.playing) setPlaying(true);
-  setTimeout(startAd, state.playing ? 60 : 350);
 });
 var volEl = $('vol');
 function applyVolume(){
