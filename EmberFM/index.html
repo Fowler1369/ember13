@@ -322,6 +322,7 @@
 
 <audio id="bulletinAudio" preload="auto"></audio>
 <audio id="spotAudio" preload="auto"></audio>
+<audio id="bgAudio" preload="auto" playsinline></audio>
 
 <script>
 /* ================================================================
@@ -429,7 +430,8 @@ var state = {
   adClock: AD_INTERVAL,
   ytLoadedFor: null, ytReady: false, ytCheckTimer: null
 };
-var bulletinAudio = $('bulletinAudio'), spotAudio = $('spotAudio');
+var bulletinAudio = $('bulletinAudio'), spotAudio = $('spotAudio'), bgAudio = $('bgAudio');
+var streamDest = null, streamMode = false;
 
 /* ================= Web Audio (gen + mp3 elements) ================= */
 var AC = null, masterGain = null, analyser = null, genGain = null, audioReady = false;
@@ -441,7 +443,23 @@ function initAudio(){
     masterGain = AC.createGain();
     masterGain.gain.value = Math.pow(state.volume, 1.6);
     analyser = AC.createAnalyser(); analyser.fftSize = 256; analyser.smoothingTimeConstant = 0.78;
-    masterGain.connect(analyser); analyser.connect(AC.destination);
+    masterGain.connect(analyser);
+    /* Lock-screen path: route the whole mix through a media stream into a
+       plain <audio> element, so the phone OS treats Ember FM as media
+       playback (keeps playing when locked) instead of a Web Audio context
+       it suspends. Falls back to direct output if the stream won't play. */
+    streamMode = false;
+    try {
+      if (AC.createMediaStreamDestination && 'srcObject' in bgAudio){
+        streamDest = AC.createMediaStreamDestination();
+        analyser.connect(streamDest);
+        bgAudio.srcObject = streamDest.stream;
+        bgAudio.volume = 1;
+        var bp = bgAudio.play();
+        streamMode = true;
+        if (bp && bp.catch) bp.catch(function(){ fallbackDirect(); });
+      } else { analyser.connect(AC.destination); }
+    } catch(e){ try { analyser.connect(AC.destination); } catch(e2){} }
     genGain = AC.createGain(); genGain.gain.value = 0; genGain.connect(masterGain);
     var bs = AC.createMediaElementSource(bulletinAudio); bs.connect(masterGain);
     var as = AC.createMediaElementSource(spotAudio); as.connect(masterGain);
@@ -449,6 +467,18 @@ function initAudio(){
   } catch(e){ audioReady = false; }
 }
 function resumeCtx(){ if (AC && AC.state === 'suspended') AC.resume(); }
+function fallbackDirect(){
+  if (!streamMode) return;
+  streamMode = false;
+  try { if (streamDest) analyser.disconnect(streamDest); } catch(e){}
+  try { analyser.connect(AC.destination); } catch(e){}
+  try { bgAudio.pause(); bgAudio.srcObject = null; } catch(e){}
+}
+document.addEventListener('visibilitychange', function(){
+  if (document.hidden) return;
+  resumeCtx();
+  if (state.playing && streamMode && bgAudio.paused){ var vp = bgAudio.play(); if (vp && vp.catch) vp.catch(function(){}); }
+});
 
 /* ================= GEN LOFI engine ================= */
 function mtof(m){ return 440 * Math.pow(2, (m - 69) / 12); }
@@ -550,7 +580,10 @@ function startGen(){
   genGain.gain.cancelScheduledValues(AC.currentTime);
   genGain.gain.setTargetAtTime(1, AC.currentTime, 0.3);
   gen.timer = setInterval(function(){
-    while (gen.nextTime < AC.currentTime + 1.6) scheduleBeat();
+    /* While the page is hidden/locked, JS timers get throttled hard, so
+       schedule far ahead (20s of beats) whenever a tick gets through. */
+    var horizon = document.hidden ? 20 : 1.6;
+    while (gen.nextTime < AC.currentTime + horizon) scheduleBeat();
   }, 27);
 }
 function stopGen(){
@@ -689,6 +722,7 @@ function stopStationAudio(s){
 }
 function setPlaying(on){
   initAudio(); resumeCtx();
+  if (on && streamMode && bgAudio.paused){ var sp = bgAudio.play(); if (sp && sp.catch) sp.catch(function(){}); }
   state.playing = on;
   if (state.ad.active){
     if (on){ var p = spotAudio.play(); if (p && p.catch) p.catch(function(){}); }
@@ -793,6 +827,28 @@ function renderAdCard(){
   }
 }
 
+/* ================= Media Session (lock screen) ================= */
+var msReady = false;
+function updateMediaSession(){
+  if (!('mediaSession' in navigator)) return;
+  try {
+    if (!msReady){
+      msReady = true;
+      try { navigator.mediaSession.setActionHandler('play', function(){ setPlaying(true); }); } catch(e){}
+      try { navigator.mediaSession.setActionHandler('pause', function(){ setPlaying(false); }); } catch(e){}
+      try { navigator.mediaSession.setActionHandler('nexttrack', function(){ $('nextBtn').click(); }); } catch(e){}
+      try { navigator.mediaSession.setActionHandler('previoustrack', function(){ $('prevBtn').click(); }); } catch(e){}
+    }
+    var title, artist;
+    if (state.ad.active){ var a = ADS[state.ad.idx]; title = a ? a.name : 'Ad Break'; artist = 'Ember FM - Ad Break'; }
+    else if (state.station === 'gen'){ title = gen.trackName || 'Gen Lofi'; artist = 'Ember FM - Gen Lofi'; }
+    else if (state.station === 'pine'){ var b = BULLETINS[state.bulletinIdx]; title = 'Town Bulletin No. ' + b.n + ' - ' + b.title; artist = 'Ember FM - Pine Oaks Radio'; }
+    else { title = STATIONS[state.station].title; artist = 'Ember FM'; }
+    navigator.mediaSession.metadata = new MediaMetadata({ title: title, artist: artist, album: 'Ember FM' });
+    navigator.mediaSession.playbackState = state.playing ? 'playing' : 'paused';
+  } catch(e){}
+}
+
 /* ================= UI ================= */
 function updateNowPlaying(){
   var s = STATIONS[state.station];
@@ -818,6 +874,7 @@ function updateNowPlaying(){
   $('npStatus').textContent = status + (state.playing ? ' \u2022 ' + Math.round(state.volume*100) + '% VOL' : '');
   $('npThumb').innerHTML = GLYPHS[s.glyph];
   $('engRead').textContent = s.eng;
+  updateMediaSession();
 }
 function updateTransportUI(){
   var on = state.playing;
